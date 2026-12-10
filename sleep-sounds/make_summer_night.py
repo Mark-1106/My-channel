@@ -1,5 +1,5 @@
 """여름밤 수면 소리를 코드로 직접 만든다 (녹음·남의 소리 없음 → 저작권 걱정 없음).
-층: 바람 + 시냇물 + 귀뚜라미(작게) + 멀리 개구리(아주 작게). 새소리·매미·천둥 없음.
+층: 바람 + 귀뚜라미 3마리(작게). 새소리·매미·천둥·물소리 없음.
 사용: python make_summer_night.py <초> <출력.wav>
 """
 import sys, wave
@@ -40,76 +40,41 @@ def wind():
     return np.stack([shaped_noise(g) * gust, shaped_noise(g) * gust])
 
 
-def stream():
-    # 졸졸 흐르는 물: 300~2500Hz 잡음 + 빠르게 출렁이는 세기 + 작은 물방울
-    g = lambda f: band(f, 300, 2500) / np.sqrt(f)
-    out = []
-    for _ in range(2):
-        base = shaped_noise(g)
-        ripple = shaped_noise(lambda f: band(f, 2, 12))
-        base *= 0.75 + 0.25 * ripple
-        bub = np.zeros(N)
-        n_bub = int(SEC * 12)
-        for s in rng.integers(0, N - SR // 10, n_bub):
-            L = int(SR * rng.uniform(0.02, 0.05))
-            tt = np.arange(L) / SR
-            f0 = rng.uniform(450, 1100)
-            freq = f0 * (1 + 8 * tt)  # 물방울은 음이 살짝 올라간다
-            env = np.exp(-tt / rng.uniform(0.006, 0.012))
-            bub[s:s + L] += np.sin(2 * np.pi * np.cumsum(freq) / SR) * env * rng.uniform(0.1, 0.35)
-        out.append(base + bub)
-    return np.stack(out)
-
-
 def crickets():
-    # 귀뚜라미 4마리: 짧은 펄스 3개 = 한 번 울음, 거리별로 크기·좌우 다르게
+    # 귀뚜라미 3마리 (가까이 1, 멀리 2). 펄스마다 음·세기를 조금씩 흔들고,
+    # 빠르게 올라와 천천히 사라지는 모양 + 짧은 울림으로 밤 공기 느낌을 낸다.
     out = np.zeros((2, N))
-    for i in range(4):
-        carrier = rng.uniform(3800, 4400)
-        period = rng.uniform(0.7, 1.1)
-        vol = [1.0, 0.7, 0.5, 0.35][i]
-        pan = rng.uniform(0.2, 0.8)
-        pulse_len = int(SR * 0.016)
-        env = np.hanning(pulse_len)
-        tp = np.arange(pulse_len) / SR
+    for vol, pan in [(1.0, 0.35), (0.45, 0.75), (0.3, 0.15)]:
+        carrier = rng.uniform(4200, 4700)
+        period = rng.uniform(0.9, 1.3)
         pos = rng.uniform(0, period)
-        while pos < SEC - 0.3:
-            if rng.random() > 0.08:  # 가끔 쉬기
-                for k in range(3):
-                    s = int((pos + k * 0.034) * SR)
-                    burst = np.sin(2 * np.pi * carrier * tp) * env * vol
-                    out[0, s:s + pulse_len] += burst * (1 - pan)
-                    out[1, s:s + pulse_len] += burst * pan
-            pos += period * rng.uniform(0.92, 1.08)
-    return out
-
-
-def frogs():
-    # 멀리서 가끔 우는 개구리: 낮은 소리(250Hz 근처), 몇 초에 한 번
-    out = np.zeros((2, N))
-    pos = rng.uniform(2, 5)
-    while pos < SEC - 1:
-        L = int(SR * 0.35)
-        tt = np.arange(L) / SR
-        f0 = rng.uniform(220, 300)
-        tone = np.sin(2 * np.pi * f0 * tt) + 0.4 * np.sin(2 * np.pi * 2 * f0 * tt)
-        am = 0.5 + 0.5 * np.sin(2 * np.pi * 28 * tt)  # "구구구" 떨림
-        env = np.sin(np.pi * tt / tt[-1])
-        c = tone * am * env
-        pan = rng.uniform(0.3, 0.7)
-        s = int(pos * SR)
-        out[0, s:s + L] += c * (1 - pan)
-        out[1, s:s + L] += c * pan
-        pos += rng.uniform(4, 9)
-    return out
+        while pos < SEC - 0.4:
+            if rng.random() > 0.15:  # 가끔 쉬기
+                n_pulse = rng.integers(3, 5)
+                for k in range(n_pulse):
+                    L = int(SR * rng.uniform(0.012, 0.018))
+                    tp = np.arange(L) / SR
+                    f = carrier * rng.uniform(0.99, 1.01) * (1 - 0.03 * tp / tp[-1])
+                    ph = 2 * np.pi * np.cumsum(f) / SR
+                    env = (1 - np.exp(-tp / 0.0015)) * np.exp(-tp / 0.007)
+                    burst = (np.sin(ph) + 0.08 * np.sin(2 * ph)) * env * vol * rng.uniform(0.8, 1.0)
+                    s0 = int((pos + k * rng.uniform(0.030, 0.038)) * SR)
+                    out[0, s0:s0 + L] += burst * (1 - pan)
+                    out[1, s0:s0 + L] += burst * pan
+            pos += period * rng.uniform(0.85, 1.15)
+    # 짧은 울림 (밤 공기에 퍼지는 느낌)
+    echo = np.zeros_like(out)
+    for d, g in [(0.045, 0.3), (0.11, 0.15)]:
+        k = int(d * SR)
+        echo[:, k:] += out[:, :-k] * g
+    return out + echo
 
 
 def norm(x):
     return x / (np.sqrt(np.mean(x ** 2)) + 1e-9)
 
 
-mix = (0.40 * norm(wind()) + 0.30 * norm(stream())
-       + 0.10 * norm(crickets()) + 0.05 * norm(frogs()))
+mix = 0.75 * norm(wind()) + 0.07 * norm(crickets())
 mix = mix / np.abs(mix).max() * 0.8
 
 assert mix.shape == (2, N) and np.isfinite(mix).all()
