@@ -94,20 +94,20 @@ When the money keeps rolling in, why would the boss be tired? 😂☕ Lava runs 
 - 문구: Alarm #1: snooze. Alarm #2: blanket. Alarm #3: ...this is war ⏰💥😂 Who else fights their alarm every morning?
 - 태그: #shihtzu #funnydogs #alarmclock #morningmood #sleepydog #cutedogs #doglife #aianimation #shorts
 
-## 수면 영상 1 — 벽난로 5시간 (긴 영상)
+## 수면 영상 1 — 빗소리 5시간 (긴 영상)
 - 공개 시간: 중국시간 오전 7시 (= 미국 동부 전날 저녁 6시, 서부 오후 3시). 숏츠(01:00, 10:00)와 안 겹치게.
-- 제목: Help Your Fur Baby Sleep 🔥🐶 5 Hours Cozy Fireplace Sounds | Dog Sleep Music for Restless Dogs
+- 제목: Help Your Fur Baby Sleep 🌧️🐶 5 Hours Gentle Rain Sounds | Dog Sleep Music for Restless Dogs
 - 설명:
 Is your fur baby restless at night or can't fall asleep? 🐶💤
-Here are 5 hours of gentle, crackling fireplace sounds to help your furry family member relax and sleep peacefully 🔥
+Here are 5 hours of soft, gentle rain on leaves to help your furry family member relax and sleep peacefully 🌧️
 
 🐾 Why this helps
-Steady, soft sounds can help cover sudden noises like doorbells, cars, and barking outside — the sounds that wake dogs up most. We softened the loud pops so your pup can rest peacefully.
+Steady, soft rain can help cover sudden noises like doorbells, cars, and barking outside — the sounds that wake dogs up most. No thunder, no music, no sudden sounds. Just calm rain.
 
 🏠 Great for
 • Bedtime and naps
 • When your baby is home alone
-• Thunderstorms and fireworks nights
+• Fireworks nights and noisy neighborhoods
 • Puppies in a new home
 
 💤 Tips for dog moms & dads
@@ -118,6 +118,6 @@ Steady, soft sounds can help cover sudden noises like doorbells, cars, and barki
 ❤️ Made with love for every dog mom & dog dad who wants their baby to feel safe and cozy.
 Subscribe to Dog's Life for more calming sounds and funny dog stories 🐾
 
-#dogsleepmusic #furbaby #dogcantsleep #calmdog #dogmom
-- 태그 칸: dog sleep music, dog can't sleep, restless dog at night, dog anxiety at night, puppy won't sleep, help dog sleep, fur baby, calming music for dogs, music for dogs, dog relaxation, fireplace sounds, crackling fire, cozy fireplace, dog home alone, dog mom, dog dad, sounds for dogs, sleep sounds, 5 hours
+#dogsleepmusic #furbaby #dogcantsleep #calmdog #rainsounds
+- 태그 칸: dog sleep music, dog can't sleep, restless dog at night, dog anxiety at night, puppy won't sleep, help dog sleep, fur baby, calming music for dogs, music for dogs, dog relaxation, rain sounds, gentle rain, rain on leaves, rain for sleeping, no thunder, dog home alone, dog mom, dog dad, sounds for dogs, 5 hours
 - 업로드 설정: "변경되거나 합성된 콘텐츠" 체크 (그림이 AI면), 아동용 아님, 카테고리 "반려동물 및 동물"
